@@ -1,0 +1,48 @@
+/* Desktop: sidebar on the left, content on the right */
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 240px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  position: sticky;
+  height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0; /* prevents wide content from overflowing */
+  padding: 32px;
+}
+
+/* Mobile: the sidebar becomes a bar fixed to the bottom of the screen */
+@media (max-width: 768px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    border-right: none;
+    border-top: 1px solid var(--border);
+    z-index: 10;
+  }
+
+  .sidebar-logo {
+    display: none;
+  }
+
+  .main-content {
+    padding: 20px 16px 90px; /* extra bottom space so the bar doesn't cover content */
+  }
+}

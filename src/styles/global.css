@@ -1,0 +1,47 @@
+/* CSS variables ("custom properties") store our theme colors once.
+   Change a color here and it updates everywhere. */
+:root {
+  --bg: #0f1117;
+  --surface: #181b24;
+  --surface-2: #1f2330;
+  --border: #2a2f3d;
+  --text: #e8eaf0;
+  --text-muted: #8b92a5;
+
+  --income: #22c55e; /* green: always means income */
+  --expense: #ef4444; /* red: always means expense */
+  --accent: #6366f1; /* indigo: buttons and highlights */
+
+  --radius: 12px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+h2 {
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
