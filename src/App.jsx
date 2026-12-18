@@ -2,23 +2,29 @@ import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Dashboard from "./pages/Dashboard";
 import Transactions from "./pages/Transactions";
+import useTransactions from "./hooks/useTransactions";
 
 function App() {
-  // STATE: remembers which page is currently shown.
-  // When setActivePage is called, React re-renders App with the new value.
   const [activePage, setActivePage] = useState("dashboard");
+
+  // App owns the data. Anything that needs it receives it as props.
+  const { transactions, addTransaction, updateTransaction, deleteTransaction } =
+    useTransactions();
 
   return (
     <div className="app">
-      {/* We pass data (activePage) and a function (onNavigate) down as props.
-          The Sidebar calls onNavigate when a menu item is clicked,
-          which changes the state here in App. */}
       <Sidebar activePage={activePage} onNavigate={setActivePage} />
 
       <main className="main-content">
-        {/* Conditional rendering: show only the page that is active */}
         {activePage === "dashboard" && <Dashboard />}
-        {activePage === "transactions" && <Transactions />}
+        {activePage === "transactions" && (
+          <Transactions
+            transactions={transactions}
+            onAdd={addTransaction}
+            onUpdate={updateTransaction}
+            onDelete={deleteTransaction}
+          />
+        )}
       </main>
     </div>
   );
