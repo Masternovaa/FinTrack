@@ -1,30 +1,38 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { sampleTransactions } from "../data/sampleTransactions";
+import { loadFromStorage, saveToStorage } from "../utils/storage";
 
-// A custom hook is just a function whose name starts with "use"
-// and that uses other hooks inside. It lets us keep data logic
-// out of the components.
+// The name (key) our data is saved under in the browser.
+const STORAGE_KEY = "fintrack-transactions";
+
 function useTransactions() {
-  const [transactions, setTransactions] = useState(sampleTransactions);
+  // LAZY INITIAL STATE: when we pass a function to useState, React runs it
+  // only once, on the first render, and uses the result as the starting value.
+  // First visit: nothing is saved yet, so we start with the sample data.
+  // Later visits: we get back whatever the user had saved.
+  const [transactions, setTransactions] = useState(() =>
+    loadFromStorage(STORAGE_KEY, sampleTransactions),
+  );
 
-  // ADD: put a new transaction at the start of the list.
-  // Date.now() gives a unique number we use as the id.
+  // useEffect runs AFTER React shows the screen, and again whenever
+  // something in the [dependency list] changes. Here it runs every time
+  // "transactions" changes, so every add, edit, or delete is saved
+  // automatically. We don't need to remember to save in each function.
+  useEffect(() => {
+    saveToStorage(STORAGE_KEY, transactions);
+  }, [transactions]);
+
   function addTransaction(data) {
     const newTransaction = { ...data, id: Date.now() };
-    // We pass a function to setTransactions so React gives us the
-    // latest list ("current"). We never modify state directly.
     setTransactions((current) => [newTransaction, ...current]);
   }
 
-  // UPDATE: .map() builds a new list; the matching item is replaced
-  // with a merged copy, all others stay the same.
   function updateTransaction(id, data) {
     setTransactions((current) =>
       current.map((t) => (t.id === id ? { ...t, ...data } : t)),
     );
   }
 
-  // DELETE: .filter() keeps every transaction EXCEPT the one with this id.
   function deleteTransaction(id) {
     setTransactions((current) => current.filter((t) => t.id !== id));
   }
