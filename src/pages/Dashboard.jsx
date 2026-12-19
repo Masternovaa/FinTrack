@@ -1,18 +1,22 @@
 import { useMemo } from "react";
 import SummaryCard from "../components/SummaryCard";
 import MonthlySummary from "../components/MonthlySummary";
+import IncomeExpenseChart from "../components/IncomeExpenseChart";
+import CategoryChart from "../components/CategoryChart";
 import { formatCurrency } from "../utils/formatters";
-import { calculateTotals, getMonthlySummary } from "../utils/calculations";
+import {
+  calculateTotals,
+  getMonthlySummary,
+  getExpensesByCategory,
+} from "../utils/calculations";
 
-// Dashboard now receives the transactions as a prop from App
 function Dashboard({ transactions }) {
-  // useMemo remembers the result of a calculation and only redoes it
-  // when something in the [dependency list] changes. Here, the totals
-  // are recalculated only when "transactions" changes, not on every render.
-  // This is a useful (not required) optimization: with a long list,
-  // it avoids repeating the same work for nothing.
   const totals = useMemo(() => calculateTotals(transactions), [transactions]);
   const months = useMemo(() => getMonthlySummary(transactions), [transactions]);
+  const categoryData = useMemo(
+    () => getExpensesByCategory(transactions),
+    [transactions],
+  );
 
   return (
     <div>
@@ -47,11 +51,11 @@ function Dashboard({ transactions }) {
       <section className="chart-grid">
         <div className="panel">
           <h2>Income vs Expenses</h2>
-          <p className="placeholder">Chart coming in Stage 5</p>
+          <IncomeExpenseChart months={months} />
         </div>
         <div className="panel">
           <h2>Expenses by Category</h2>
-          <p className="placeholder">Chart coming in Stage 5</p>
+          <CategoryChart data={categoryData} />
         </div>
       </section>
     </div>

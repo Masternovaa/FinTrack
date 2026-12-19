@@ -44,3 +44,21 @@ export function getMonthlySummary(transactions) {
     .map((m) => ({ ...m, net: m.income - m.expenses }))
     .sort((a, b) => b.month.localeCompare(a.month));
 }
+
+// Totals expenses per category, biggest first. Returns an array like:
+// [{ name: "Housing", value: 5000000 }, { name: "Shopping", value: 650000 }, ...]
+// "name" and "value" are the property names Recharts' pie chart expects.
+export function getExpensesByCategory(transactions) {
+  const categories = {};
+
+  for (const t of transactions) {
+    if (t.type !== "expense") continue; // skip income, go to the next item
+
+    // If the category isn't in the dictionary yet, start it at 0
+    categories[t.category] = (categories[t.category] || 0) + t.amount;
+  }
+
+  return Object.entries(categories)
+    .map(([name, value]) => ({ name, value }))
+    .sort((a, b) => b.value - a.value);
+}

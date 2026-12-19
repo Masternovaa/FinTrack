@@ -29,3 +29,20 @@ export function formatMonth(monthKey) {
     },
   );
 }
+
+// Short money format for chart axes: 12000000 -> "12 jt"
+export function formatCompact(amount) {
+  return new Intl.NumberFormat("id-ID", { notation: "compact" }).format(amount);
+}
+
+// Short month label: "2026-12" -> "Des 2026"
+export function formatMonthShort(monthKey) {
+  const [year, month] = monthKey.split("-");
+  return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(
+    "id-ID",
+    {
+      month: "short",
+      year: "numeric",
+    },
+  );
+}
