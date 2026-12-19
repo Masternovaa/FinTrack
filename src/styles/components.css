@@ -260,8 +260,37 @@
 }
 
 /* ================= Tables ================= */
+/* ---------- Horizontal scroll for tables ---------- */
 .table-wrapper {
   overflow-x: auto;
+  padding-bottom: 12px; /* space so the scrollbar doesn't touch the last row */
+  -webkit-overflow-scrolling: touch; /* smooth momentum scrolling on iPhone */
+}
+
+/* Chrome, Edge, Safari, Android: a slim rounded bar with a blue gradient thumb */
+.table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+.table-wrapper::-webkit-scrollbar-track {
+  background: rgba(248, 250, 252, 0.06);
+  border-radius: 999px;
+}
+.table-wrapper::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  border-radius: 999px;
+}
+.table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #3b82f6, #93c5fd);
+}
+
+/* Firefox can't do gradient thumbs, so it gets a thin solid version.
+   This is wrapped in @supports because newer Chrome versions would otherwise
+   ignore the gradient above whenever scrollbar-color is present. */
+@supports not selector(::-webkit-scrollbar) {
+  .table-wrapper {
+    scrollbar-width: thin;
+    scrollbar-color: #3b82f6 rgba(248, 250, 252, 0.06);
+  }
 }
 
 .transaction-table {
@@ -479,4 +508,40 @@
     right: 16px;
     bottom: 84px;
   } /* sits above the bottom tab bar */
+}
+
+/* ================= Category legend ================= */
+.category-legend {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.category-legend li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.88rem;
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+.legend-name {
+  flex: 1;
+  color: var(--grey-300);
+}
+.legend-percent {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+.legend-value {
+  color: var(--white);
+  font-weight: 600;
+  min-width: 96px;
+  text-align: right;
 }

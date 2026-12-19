@@ -10,15 +10,17 @@ export const COLORS = {
 };
 
 // Pie slices use blues and greys to stay inside the palette
-export const CATEGORY_COLORS = [
-  "#2563EB",
-  "#60A5FA",
-  "#1E40AF",
-  "#D1D5DB",
-  "#94A3B8",
-  "#38BDF8",
-  "#6366F1",
-  "#475569",
+// Each slice gets a [start, end] pair, used as a two-tone gradient.
+// Order: orange, red, blue, white, grey, amber, teal, violet.
+export const CATEGORY_GRADIENTS = [
+  ["#F59E0B", "#B45309"], // orange
+  ["#EF4444", "#B91C1C"], // red
+  ["#3B82F6", "#1E3A8A"], // blue (brighter start, so it stands out from the background)
+  ["#F8FAFC", "#CBD5E1"], // white
+  ["#94A3B8", "#64748B"], // grey
+  ["#FACC15", "#A16207"], // amber
+  ["#14B8A6", "#0F766E"], // teal
+  ["#A78BFA", "#6D28D9"], // violet
 ];
 
 export const tooltipStyle = {
