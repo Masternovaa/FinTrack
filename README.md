@@ -1,3 +1,5 @@
+![FinTrack Banner](screenshots/banner.jpg)
+
 # FinTrack - Personal Finance Dashboard
 
 [English](#english) | [Bahasa Indonesia](#bahasa-indonesia)
