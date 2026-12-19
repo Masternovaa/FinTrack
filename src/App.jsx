@@ -16,7 +16,9 @@ function App() {
       <Sidebar activePage={activePage} onNavigate={setActivePage} />
 
       <main className="main-content">
-        {activePage === "dashboard" && <Dashboard />}
+        {activePage === "dashboard" && (
+          <Dashboard transactions={transactions} />
+        )}
         {activePage === "transactions" && (
           <Transactions
             transactions={transactions}

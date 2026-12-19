@@ -16,3 +16,16 @@ export function formatDate(dateString) {
     year: "numeric",
   });
 }
+
+// Formats a month key like "2026-12" -> "Desember 2026"
+export function formatMonth(monthKey) {
+  const [year, month] = monthKey.split("-");
+  // Months in JavaScript start at 0, so we subtract 1
+  return new Date(Number(year), Number(month) - 1, 1).toLocaleDateString(
+    "id-ID",
+    {
+      month: "long",
+      year: "numeric",
+    },
+  );
+}

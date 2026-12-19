@@ -1,9 +1,19 @@
+import { useMemo } from "react";
 import SummaryCard from "../components/SummaryCard";
+import MonthlySummary from "../components/MonthlySummary";
 import { formatCurrency } from "../utils/formatters";
+import { calculateTotals, getMonthlySummary } from "../utils/calculations";
 
-function Dashboard() {
-  // TEMPORARY values so we can see the layout.
-  // In Stage 4 these will be calculated from real transactions.
+// Dashboard now receives the transactions as a prop from App
+function Dashboard({ transactions }) {
+  // useMemo remembers the result of a calculation and only redoes it
+  // when something in the [dependency list] changes. Here, the totals
+  // are recalculated only when "transactions" changes, not on every render.
+  // This is a useful (not required) optimization: with a long list,
+  // it avoids repeating the same work for nothing.
+  const totals = useMemo(() => calculateTotals(transactions), [transactions]);
+  const months = useMemo(() => getMonthlySummary(transactions), [transactions]);
+
   return (
     <div>
       <header className="page-header">
@@ -14,24 +24,24 @@ function Dashboard() {
       <section className="summary-grid">
         <SummaryCard
           title="Total Balance"
-          amount={formatCurrency(12500000)}
+          amount={formatCurrency(totals.balance)}
           variant="balance"
         />
         <SummaryCard
           title="Total Income"
-          amount={formatCurrency(18000000)}
+          amount={formatCurrency(totals.income)}
           variant="income"
         />
         <SummaryCard
           title="Total Expenses"
-          amount={formatCurrency(5500000)}
+          amount={formatCurrency(totals.expenses)}
           variant="expense"
         />
       </section>
 
       <section className="panel">
         <h2>Monthly Summary</h2>
-        <p className="placeholder">Coming in Stage 4</p>
+        <MonthlySummary months={months} />
       </section>
 
       <section className="chart-grid">
