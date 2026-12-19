@@ -12,7 +12,10 @@ function Sidebar({ activePage, onNavigate }) {
   return (
     <aside className="sidebar">
       <div className="sidebar-logo">
-        Fin<span>Track</span>
+        <span className="logo-mark">F</span>
+        <div>
+          Fin<span>Track</span>
+        </div>
       </div>
 
       <nav className="sidebar-nav">

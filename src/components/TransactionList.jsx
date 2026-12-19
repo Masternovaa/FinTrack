@@ -1,6 +1,6 @@
 import { formatCurrency, formatDate } from "../utils/formatters";
 
-function TransactionList({ transactions, onEdit, onDelete }) {
+function TransactionList({ transactions, onEdit, onDelete, removingId }) {
   // Empty state: shown when there is nothing to display
   if (transactions.length === 0) {
     return (
@@ -31,7 +31,10 @@ function TransactionList({ transactions, onEdit, onDelete }) {
         </thead>
         <tbody>
           {sorted.map((t) => (
-            <tr key={t.id}>
+            <tr
+              key={t.id}
+              className={t.id === removingId ? "row-removing" : ""}
+            >
               <td>{t.description}</td>
               <td>{t.category}</td>
               <td>{formatDate(t.date)}</td>

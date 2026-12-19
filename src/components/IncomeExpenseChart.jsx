@@ -13,16 +13,13 @@ import {
   formatCompact,
   formatMonthShort,
 } from "../utils/formatters";
-import { COLORS, tooltipStyle } from "../utils/chartTheme";
+import { COLORS, tooltipStyle, chartAnimation } from "../utils/chartTheme";
 
-// Receives the monthly summary (newest first) and draws a grouped bar chart.
 function IncomeExpenseChart({ months }) {
   if (months.length === 0) {
     return <p className="placeholder">No data yet.</p>;
   }
 
-  // Charts read left to right, so we want the OLDEST month first.
-  // We copy with [...months] before reversing, so we don't change the original.
   const data = [...months].reverse().map((m) => ({
     label: formatMonthShort(m.month),
     Income: m.income,
@@ -30,10 +27,20 @@ function IncomeExpenseChart({ months }) {
   }));
 
   return (
-    // ResponsiveContainer makes the chart fill its parent's width.
-    // The parent needs a height, which is set by height={300} here.
     <ResponsiveContainer width="100%" height={300}>
       <BarChart data={data}>
+        {/* <defs> declares reusable SVG gradients; bars reference them by id */}
+        <defs>
+          <linearGradient id="incomeGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={COLORS.incomeStart} />
+            <stop offset="100%" stopColor={COLORS.incomeEnd} />
+          </linearGradient>
+          <linearGradient id="expenseGradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor={COLORS.expenseStart} />
+            <stop offset="100%" stopColor={COLORS.expenseEnd} />
+          </linearGradient>
+        </defs>
+
         <CartesianGrid stroke={COLORS.grid} vertical={false} />
         <XAxis
           dataKey="label"
@@ -48,14 +55,27 @@ function IncomeExpenseChart({ months }) {
         <Tooltip
           {...tooltipStyle}
           formatter={(value) => formatCurrency(value)}
-          cursor={{ fill: "rgba(255,255,255,0.05)" }}
+          cursor={{ fill: "rgba(248,250,252,0.05)" }}
         />
         <Legend
-          formatter={(name) => <span style={{ color: "#e8eaf0" }}>{name}</span>}
+          formatter={(name) => (
+            <span style={{ color: COLORS.light }}>{name}</span>
+          )}
         />
-        {/* dataKey must match the property names we created in "data" above */}
-        <Bar dataKey="Income" fill={COLORS.income} radius={[4, 4, 0, 0]} />
-        <Bar dataKey="Expenses" fill={COLORS.expense} radius={[4, 4, 0, 0]} />
+        <Bar
+          dataKey="Income"
+          fill="url(#incomeGradient)"
+          radius={[6, 6, 0, 0]}
+          isAnimationActive={chartAnimation}
+          animationDuration={600}
+        />
+        <Bar
+          dataKey="Expenses"
+          fill="url(#expenseGradient)"
+          radius={[6, 6, 0, 0]}
+          isAnimationActive={chartAnimation}
+          animationDuration={600}
+        />
       </BarChart>
     </ResponsiveContainer>
   );

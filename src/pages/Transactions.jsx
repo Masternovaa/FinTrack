@@ -1,37 +1,59 @@
 import { useState } from "react";
 import TransactionForm from "../components/TransactionForm";
 import TransactionList from "../components/TransactionList";
+import ConfirmModal from "../components/ConfirmModal";
+import Toast from "../components/Toast";
 
 function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
-  // null = we are adding a new transaction.
-  // An object = we are editing that transaction.
   const [editingTransaction, setEditingTransaction] = useState(null);
 
-  // Called by the form when the user submits.
+  // NEW state for the polish stage:
+  const [pendingDelete, setPendingDelete] = useState(null); // transaction waiting for confirmation
+  const [removingId, setRemovingId] = useState(null); // row currently playing its exit animation
+  const [toast, setToast] = useState(null); // { id, message } or null
+
+  // The id changes every time, so React shows a fresh toast (and fresh timers)
+  function showToast(message) {
+    setToast({ id: Date.now(), message });
+  }
+
   function handleSubmit(data) {
     if (editingTransaction) {
       onUpdate(editingTransaction.id, data);
-      setEditingTransaction(null); // go back to "add" mode
+      setEditingTransaction(null);
+      showToast("Transaction updated");
     } else {
       onAdd(data);
+      showToast("Transaction added");
     }
   }
 
   function handleEdit(transaction) {
     setEditingTransaction(transaction);
-    // The form is at the top, so scroll up to it (helpful on mobile)
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
+  // Step 1: the Delete button only OPENS the modal. Nothing is deleted yet.
   function handleDelete(id) {
-    // window.confirm shows a simple "OK / Cancel" popup
-    if (!window.confirm("Delete this transaction?")) return;
+    const transaction = transactions.find((t) => t.id === id);
+    setPendingDelete(transaction);
+  }
 
-    onDelete(id);
-    // If we were editing the deleted item, leave edit mode
-    if (editingTransaction && editingTransaction.id === id) {
-      setEditingTransaction(null);
-    }
+  // Step 2: the user confirmed. Close the modal, play the row animation,
+  // and delete for real once the animation (220ms) has finished.
+  function confirmDelete() {
+    const id = pendingDelete.id;
+    setPendingDelete(null);
+    setRemovingId(id);
+
+    setTimeout(() => {
+      onDelete(id);
+      setRemovingId(null);
+      if (editingTransaction && editingTransaction.id === id) {
+        setEditingTransaction(null);
+      }
+      showToast("Transaction deleted");
+    }, 220);
   }
 
   return (
@@ -43,9 +65,6 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
 
       <section className="panel">
         <h2>{editingTransaction ? "Edit Transaction" : "Add Transaction"}</h2>
-        {/* The "key" trick: when the key changes, React throws away the old
-            form and creates a fresh one. This makes the form start with the
-            values of the transaction being edited (or empty for a new one). */}
         <TransactionForm
           key={editingTransaction ? editingTransaction.id : "new"}
           editingTransaction={editingTransaction}
@@ -60,8 +79,26 @@ function Transactions({ transactions, onAdd, onUpdate, onDelete }) {
           transactions={transactions}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          removingId={removingId}
         />
       </section>
+
+      {/* Conditional rendering: these exist only while their state has a value */}
+      {pendingDelete && (
+        <ConfirmModal
+          transaction={pendingDelete}
+          onCancel={() => setPendingDelete(null)}
+          onConfirm={confirmDelete}
+        />
+      )}
+
+      {toast && (
+        <Toast
+          key={toast.id}
+          message={toast.message}
+          onClose={() => setToast(null)}
+        />
+      )}
     </div>
   );
 }

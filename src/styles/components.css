@@ -1,12 +1,29 @@
-/* ---------- Sidebar ---------- */
+/* ================= Sidebar ================= */
 .sidebar-logo {
-  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
   font-weight: 700;
+  color: var(--white);
   margin-bottom: 32px;
   padding: 0 12px;
 }
 .sidebar-logo span {
-  color: var(--accent);
+  color: #60a5fa;
+}
+
+/* Small gradient square with a letter, our simple logo mark */
+.logo-mark {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--grad-primary);
+  box-shadow: var(--shadow-primary);
+  color: var(--white) !important;
+  font-size: 1rem;
 }
 
 .sidebar-nav {
@@ -21,22 +38,25 @@
   gap: 12px;
   padding: 12px;
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  font-weight: 500;
   text-align: left;
   transition:
-    background 0.15s,
-    color 0.15s;
+    background var(--speed),
+    color var(--speed),
+    transform var(--speed);
 }
 .nav-item:hover {
   background: var(--surface-2);
-  color: var(--text);
+  color: var(--white);
 }
 .nav-item.active {
-  background: var(--accent);
-  color: #fff;
+  background: var(--grad-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-primary);
 }
 
 @media (max-width: 768px) {
@@ -52,15 +72,16 @@
   }
 }
 
-/* ---------- Page header ---------- */
+/* ================= Page header ================= */
 .page-header {
   margin-bottom: 24px;
 }
 .page-header p {
   color: var(--text-muted);
+  font-size: 0.92rem;
 }
 
-/* ---------- Summary cards ---------- */
+/* ================= Summary cards ================= */
 .summary-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -69,19 +90,42 @@
 }
 
 .summary-card {
-  background: var(--surface);
+  background: var(--grad-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--speed) var(--ease),
+    box-shadow var(--speed) var(--ease);
 }
+/* Cards lift slightly on hover */
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* The balance card is the hero, so it gets the bright blue gradient */
+.summary-card.balance {
+  background: var(--grad-primary);
+  border-color: rgba(248, 250, 252, 0.18);
+  box-shadow: var(--shadow-primary);
+}
+.summary-card.balance .summary-title {
+  color: rgba(248, 250, 252, 0.75);
+}
+
 .summary-title {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 500;
   margin-bottom: 8px;
 }
 .summary-amount {
-  font-size: 1.6rem;
+  font-size: 1.55rem;
   font-weight: 700;
+  color: var(--white);
+  letter-spacing: -0.02em;
 }
 .summary-amount.income {
   color: var(--income);
@@ -90,13 +134,14 @@
   color: var(--expense);
 }
 
-/* ---------- Panels ---------- */
+/* ================= Panels ================= */
 .panel {
-  background: var(--surface);
+  background: var(--grad-surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 20px;
+  padding: 22px;
   margin-bottom: 24px;
+  box-shadow: var(--shadow-card);
 }
 
 .chart-grid {
@@ -114,41 +159,58 @@
   padding: 24px 0;
 }
 
-/* ---------- Buttons ---------- */
+/* ================= Buttons ================= */
 .btn {
   padding: 10px 18px;
   border: none;
-  border-radius: 8px;
-  font-size: 0.95rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
   font-weight: 600;
   transition:
-    opacity 0.15s,
-    background 0.15s;
+    transform var(--speed) var(--ease),
+    filter var(--speed),
+    box-shadow var(--speed);
 }
 .btn:hover {
-  opacity: 0.85;
+  transform: scale(1.03);
+  filter: brightness(1.12);
 }
+.btn:active {
+  transform: scale(0.98);
+}
+
 .btn-primary {
-  background: var(--accent);
-  color: #fff;
+  background: var(--grad-primary);
+  color: var(--white);
+  box-shadow: var(--shadow-primary);
 }
 .btn-secondary {
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
+  background: var(--grad-neutral);
+  color: var(--navy-900);
 }
+.btn-destructive {
+  background: var(--grad-danger);
+  color: var(--white);
+  box-shadow: var(--shadow-danger);
+}
+
+/* Small buttons inside the table rows */
 .btn-small {
   padding: 6px 12px;
   font-size: 0.8rem;
   background: var(--surface-2);
-  color: var(--text);
+  color: var(--grey-300);
+  border: 1px solid var(--border);
   margin-left: 6px;
 }
-.btn-danger {
+.btn-small.btn-danger {
   color: var(--expense);
 }
+.btn-small.btn-danger:hover {
+  background: rgba(239, 68, 68, 0.12);
+}
 
-/* ---------- Form ---------- */
+/* ================= Form ================= */
 .transaction-form {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -160,30 +222,36 @@
   gap: 6px;
 }
 .form-group label {
-  font-size: 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
 .form-group input,
 .form-group select {
-  padding: 10px 12px;
-  background: var(--surface-2);
+  padding: 11px 12px;
+  background: rgba(8, 11, 16, 0.55);
   border: 1px solid var(--border);
-  border-radius: 8px;
-  color: var(--text);
+  border-radius: 10px;
+  color: var(--white);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
+  transition:
+    border-color var(--speed),
+    box-shadow var(--speed);
+  color-scheme: dark; /* makes the date picker and dropdown dark */
 }
 .form-group input:focus,
 .form-group select:focus {
-  outline: 2px solid var(--accent);
-  border-color: transparent;
+  outline: none;
+  border-color: var(--blue-500);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25);
 }
 
 .form-error {
   grid-column: 1 / -1;
   color: var(--expense);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 .form-actions {
   grid-column: 1 / -1;
@@ -191,7 +259,7 @@
   gap: 10px;
 }
 
-/* ---------- Transaction table ---------- */
+/* ================= Tables ================= */
 .table-wrapper {
   overflow-x: auto;
 }
@@ -203,8 +271,9 @@
 }
 .transaction-table th {
   text-align: left;
-  font-size: 0.8rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
   text-transform: uppercase;
   padding: 10px 12px;
@@ -213,7 +282,11 @@
 .transaction-table td {
   padding: 14px 12px;
   border-bottom: 1px solid var(--border);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
+  transition: background var(--speed);
+}
+.transaction-table tbody tr:hover td {
+  background: rgba(248, 250, 252, 0.03);
 }
 .transaction-table tr:last-child td {
   border-bottom: none;
@@ -236,15 +309,174 @@
 .badge {
   padding: 3px 10px;
   border-radius: 999px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: capitalize;
 }
 .badge.income {
-  background: rgba(34, 197, 94, 0.15);
+  background: rgba(34, 197, 94, 0.14);
   color: var(--income);
 }
 .badge.expense {
-  background: rgba(239, 68, 68, 0.15);
+  background: rgba(239, 68, 68, 0.14);
   color: var(--expense);
+}
+
+/* Smooth removal: the row fades and slides out before it is deleted */
+.row-removing td {
+  animation: row-remove var(--speed) ease-in forwards;
+}
+@keyframes row-remove {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+
+/* ================= Delete modal ================= */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(8, 11, 16, 0.7);
+  backdrop-filter: blur(6px);
+  animation: fade-in var(--speed) ease-out;
+}
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  padding: 28px;
+  background: var(--grad-surface);
+  border: 1px solid rgba(209, 213, 219, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  text-align: center;
+  animation: modal-in 240ms var(--ease);
+}
+.modal h2 {
+  font-size: 1.25rem;
+  margin-bottom: 8px;
+}
+.modal-text {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.modal-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  background: var(--grad-danger);
+  box-shadow: var(--shadow-danger);
+  color: var(--white);
+}
+
+/* Shows which transaction is about to be deleted */
+.modal-details {
+  margin: 18px 0 24px;
+  padding: 12px 14px;
+  background: rgba(8, 11, 16, 0.5);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-align: left;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+}
+.modal-details strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+}
+.modal-actions .btn {
+  flex: 1;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= Toast ================= */
+.toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: var(--grad-surface);
+  border: 1px solid rgba(209, 213, 219, 0.16);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card-hover);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 500;
+  animation: toast-in 240ms var(--ease);
+}
+.toast::before {
+  content: "✓";
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--grad-success);
+  font-size: 0.75rem;
+}
+.toast.leaving {
+  animation: toast-out var(--speed) ease-in forwards;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes toast-out {
+  to {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+@media (max-width: 768px) {
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 84px;
+  } /* sits above the bottom tab bar */
 }

@@ -9,7 +9,7 @@
   bottom: 0; /* top: 0 + bottom: 0 = full window height */
   left: 0;
   width: 240px;
-  background: var(--surface);
+  background: var(--grad-black);
   border-right: 1px solid var(--border);
   padding: 24px 16px;
   z-index: 10;

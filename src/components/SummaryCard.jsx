@@ -3,7 +3,7 @@
 // "variant" controls the color: "balance", "income", or "expense".
 function SummaryCard({ title, amount, variant }) {
   return (
-    <div className="summary-card">
+    <div className={`summary-card ${variant}`}>
       <p className="summary-title">{title}</p>
       <p className={`summary-amount ${variant}`}>{amount}</p>
     </div>
